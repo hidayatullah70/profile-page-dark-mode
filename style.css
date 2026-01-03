@@ -1,0 +1,272 @@
+/* ===== WARNA DEFAULT (LIGHT MODE) ===== */
+:root {
+    --bg: #f5f5f5;
+    --text: #000000;
+    --card: #ffffff;
+    --border: #cccccc;
+    --header-text:#000000;
+}
+
+
+/* ===== DARK MODE ===== */
+body.dark {
+    --header-text: #ffffff;
+}
+
+/* ===== HEADER MARGIN ===== */
+#header h1,
+#header p {
+    margin: 0;
+}
+
+#header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;            /* JARAK SAMA antar semua elemen */
+    padding: 30px 15px;
+}
+
+#navigation {
+    /* margin-top: 100px; */
+    /* margin-bottom: 0px; */
+}
+
+/* ===== HEADER TEXT ===== */
+#header h1,
+#header p {
+    color: var(--header-text);
+}
+
+/* ===== LIGHT MODE: BORDER NORMAL ===== */
+body:not(.dark) .social-item {
+    border: 2px solid #000;
+    box-sizing: border-box;
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease,
+        border-width 0.2s ease,
+        transform 0.2s ease;
+}
+
+/* ===== LIGHT MODE: HOVER STYLE ===== */
+body:not(.dark) .social-item:hover {
+    background: #000;          /* background hitam */
+    color: #fff;               /* teks putih */
+    border-color: #dfe3e7;     /* warna border hover */
+    transform: scale(1.05);
+}
+
+/* ===== ICON IKUT PUTIH SAAT HOVER ===== */
+body:not(.dark) .social-item:hover i {
+    color: #fff;
+}
+
+/* ===== DARK MODE ===== */
+body.dark {
+    --bg: #0f0f0f;
+    --text: #ffffff;
+    --card: #1a1a1a;
+    --border: #333333;
+}
+
+/* ===== UMUM ===== */
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 30px;
+    transition: 0.3s;
+    text-align: center;
+}
+
+h2 {
+    margin-bottom: 15px;
+}
+
+/* ===== TOGGLE BUTTON ===== */
+
+.toggle-btn {
+    position: fixed; /*Tombol menempel di layar, Tidak ikut scroll halaman*/
+    top: 15px; /*Jarak 15px dari atas*/ 
+    left: 15px; /*Jarak 15px dari kiri, Biasanya untuk tombol mode di pojok kiri atas.*/
+    border: 1px solid var(--border); /*Memberi garis tepi 1px dengan warna dari variabel --border.*/
+    background: var(--card); /*Warna latar tombol mengikuti warna card (putih / gelap).*/
+    color: var(--text); /*Warna teks atau ikon mengikuti warna teks utama.Otomatis berubah sesuai light / dark mode.*/
+    cursor: pointer; /*Mengubah cursor jadi ikon tangan, tanda bisa diklik.*/ 
+    z-index: 1000; /*Membuat tombol selalu berada di atas elemen lain,
+tidak tertutup konten.*/
+    padding: 5px 10px; /*lebih kecil, Memberi ruang di dalam tombol:5px → atas-bawah, 10px → kiri-kanan */
+    font-size: 12px; 
+    border-radius: 5px; /*Sudut tombol membulat, terlihat modern.*/
+    
+}
+
+.toggle-btn:hover {
+    background: var(--text); /*Background berubah jadi warna teks utama, (light → hitam, dark → putih).*/
+    color: var(--bg); /*Warna teks/ikon berubah jadi warna background, (light → putih, dark → hitam). Efek invers warna → terlihat jelas & interaktif.*/
+}
+
+/* ===== SOCIAL MEDIA ===== */
+.social-wrapper {
+    display: flex; /*semua tombol berjejer ke samping*/
+    justify-content: center;   /* posisi horizontal tengah */
+    align-items: center;
+    gap: 8px; /* jarak antar tombol*/
+    margin-top: 10px;
+}
+
+.social-item {
+    width: fit-content;   /* 🔑 border menyesuaikan icon + text */
+    white-space: nowrap;  /* mencegah text turun baris */
+    text-align: center;
+    display: flex;
+    align-items: center; /* icon & text sejajar*/
+    gap: 6px; /* jarak antara icon & text*/
+
+    padding: 2px 4px;        /* lebih kecil, ukuran dan spasi, 2px atas-bawah, 4px kiri-kanan */
+    font-size: 13px;          /* teks lebih kecil */
+    line-height: 1;
+    flex-shrink: 0; /* icon tidak mengecil */
+    border: 1px solid var(--border); /* tebal 1px, jenis solid, warna dari variabel --border*/
+    border-radius: 4px;       /* border lebih tipis */
+    text-decoration: none; /*menghilangkan garis bawah pd link*/
+
+    color: var(--text); /*warna text & icon mengikuti variabel*/
+    background: var(--card); /*warna latar mengikuti variabel*/
+    transition: 0.3s ease; /*memberi animasi halus 0.3 detik saat terjadi perubahan*/
+}
+
+.social-item:hover {
+    background: var(--text); /*warna latar menjadi warna text utama, di light mode ->hitam, di dark mode->putih, latar berlawanan dg tema aktif*/
+    color: var(--bg); /*Warna teks & ikon berubah jadi warna background, Light mode → putih, Dark mode → hitam. Membuat kontras tinggi & mudah dibaca*/
+    border-color: var(--text); /*Warna border mengikuti warna teks utama, Light mode → hitam, Dark mode → putih. Border terlihat lebih tegas saat hover*/
+}
+
+.social-item i {
+    font-size: 13px; /*ukuran icon 13px sedikit lbh besar dari text*/
+    line-height: 1; /*membuat icon pas di tengah text*/
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+}
+
+#header {
+    color: white;
+    text-align: center;
+}
+
+#social-links a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 15px;
+    background-color: rgba(255,255,255,0.1);
+}
+
+#navigation {
+    text-align: center;    
+    padding: 15px  
+}
+
+#navigation a {
+    color: var(--text);
+    background: var(--card);
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border); /* border mengikuti mode */
+    margin: 0 12px;
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.2s ease;
+}
+
+/* ===== NAVIGATION - LIGHT MODE ===== */
+body:not(.dark) #navigation a {
+    border-color: #000;
+}
+
+/* ===== NAVIGATION - DARK MODE ===== */
+body.dark #navigation a {
+    border-color: #888;
+}
+
+body:not(.dark) #navigation a:hover {
+    background: #000;
+    color: #fff;
+    border-color: #000;
+}
+
+body.dark #navigation a:hover {
+    background: #fff;
+    color: #000;
+    border-color: #fff;
+}
+
+.section {
+    padding: 40px 30px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.section h2 {
+    border-bottom: 3px solid rgb(163, 163, 234);
+}
+
+/* container si project dibuat jd flex, shg img pindah ke kanan */
+#project .section {
+  display: flex;
+  flex-wrap: wrap; /*krn h2 jd 100%, img jd multi line (wrap) */
+  justify-content: flex-start; /*img mulai dr kiri*/
+  gap: 20px; /*jarak antar project*/
+}
+
+/* membuat semua lebar project sama */
+.project {
+  border: 1px solid #ddd;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 5px;
+  width: 30%;
+  box-sizing: border-box; /*box-sizing jd sama semua*/
+  /* flex: 0 0 calc(33.333% - 20px); */
+  flex-grow: 1; /*agar saat diperkecil, img ke bawah menyesuaikan*/
+  min-width: 250px; /*min widht utk flex-grow*/
+  margin-left: 10px;
+  margin-right: 10px;
+}
+
+/* mengecilkan img di dlm project */
+.project img {
+  width: 100%; /*100 dr lebar project*/
+  height: auto;
+  margin-bottom: 10px;
+  display: block;
+}
+
+img {
+   width: 200px;
+   height: 200px;        /* wajib sama dengan width */
+   border-radius: 50%;
+   border: 3px solid rgb(163, 163, 234);
+   object-fit: cover;   /* agar gambar tidak gepeng */
+   display: block;
+   margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  #project .section {
+    flex-direction: column;
+  }
+
+  .project {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+}
